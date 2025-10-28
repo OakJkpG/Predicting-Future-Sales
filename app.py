@@ -28,7 +28,5 @@ Please select the <b>'🔮 Predict'</b> page from the sidebar on the left to sta
 """, unsafe_allow_html=True)
 st.markdown("---")
 
-st.image("https://i.imgur.com/g1f2s3z.png", caption="Project Workflow (Example)")
-
 st.sidebar.success("Select a page above to begin.")
 
