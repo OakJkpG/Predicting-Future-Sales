@@ -67,9 +67,9 @@ else:
     sample_choice = st.sidebar.selectbox(
         "Select sample dataset:",
         [
-            "Sample 1: First 10 Rows",
-            "Sample 2: 10 Random Rows",
-            "Sample 3: Last 10 Rows"
+            "Sample 1: First 30 Rows",
+            "Sample 2: 30 Random Rows",
+            "Sample 3: Last 30 Rows"
         ]
     )
     st.sidebar.info("This is the pre-computed feature data (e.g., Lag Features) from the Test Set.")
@@ -77,17 +77,17 @@ else:
     sample_df = None
     sample_ids = None
 
-    if sample_choice == "Sample 1: First 10 Rows":
-        sample_df = test_features.head(10)
-        sample_ids = test_original.head(10)['ID']
+    if sample_choice == "Sample 1: First 30 Rows":
+        sample_df = test_features.head(30)
+        sample_ids = test_original.head(30)['ID']
     
-    elif sample_choice == "Sample 2: 10 Random Rows":
-        sample_df = test_features.sample(10, random_state=42)
+    elif sample_choice == "Sample 2: 30 Random Rows":
+        sample_df = test_features.sample(30, random_state=42)
         sample_ids = test_original.loc[sample_df.index]['ID']
     
-    elif sample_choice == "Sample 3: Last 10 Rows":
-        sample_df = test_features.tail(10)
-        sample_ids = test_original.tail(10)['ID']
+    elif sample_choice == "Sample 3: Last 30 Rows":
+        sample_df = test_features.tail(30)
+        sample_ids = test_original.tail(30)['ID']
 
     # --- 7. Main Display Area ---
     
